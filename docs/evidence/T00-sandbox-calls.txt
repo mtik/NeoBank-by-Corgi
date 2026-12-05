@@ -1,0 +1,62 @@
+T00 sandbox gate, run 2026-12-04 09:33:07 UTC
+
+=== Increase: setup ===
+
+$ curl -X POST https://sandbox.increase.com/accounts
+HTTP 200
+{
+  "id": "sandbox_account_ytc2sfx6g850rmc0radw",
+  "name": "T00 gate",
+  "status": "open"
+}
+
+$ curl -X POST https://sandbox.increase.com/account_numbers
+HTTP 200
+{
+  "id": "sandbox_account_number_dg7nehfcoongvaw585ip",
+  "account_id": "sandbox_account_ytc2sfx6g850rmc0radw",
+  "status": "active"
+}
+
+=== Increase: simulate inbound ACH ($500.00) ===
+
+$ curl -X POST https://sandbox.increase.com/simulations/inbound_ach_transfers
+HTTP 200
+{
+  "id": "sandbox_inbound_ach_transfer_5ltoyz62faff0gsz1ugp",
+  "type": "inbound_ach_transfer",
+  "amount": 50000,
+  "direction": "credit",
+  "status": "accepted",
+  "created_at": "2026-12-04T09:33:09Z"
+}
+
+=== Lithic: setup ===
+
+$ curl -X POST https://sandbox.lithic.com/v1/cards
+HTTP 200
+{
+  "token": "7df3bcbe-5536-4f4a-8cbc-6f7764581cf9",
+  "type": "VIRTUAL",
+  "state": "OPEN",
+  "last_four": "5902"
+}
+
+=== Lithic: simulate authorize ($80.00) ===
+
+$ curl -X POST https://sandbox.lithic.com/v1/simulate/authorize
+HTTP 201
+{
+  "token": "7f968c6b-8aec-4a80-9af1-c786c662c6b4",
+  "debugging_request_id": "f296ef5a-e4b3-4292-ad57-6f27445a77e1"
+}
+
+$ curl -X GET https://sandbox.lithic.com/v1/transactions/7f968c6b-8aec-4a80-9af1-c786c662c6b4
+HTTP 200
+{
+  "token": "7f968c6b-8aec-4a80-9af1-c786c662c6b4",
+  "status": "PENDING",
+  "result": "APPROVED",
+  "amount": 8000,
+  "created": "2026-12-04T09:33:11Z"
+}

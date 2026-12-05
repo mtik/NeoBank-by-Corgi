@@ -1,0 +1,65 @@
+root@srv1309012:/www/wwwroot/corgi.wiki.gd# LITHIC_API_KEY=$(grep '^LITHIC_API_KEY=' .env | cut -d= -f2- | tr -d "'\"")
+root@srv1309012:/www/wwwroot/corgi.wiki.gd# INCREASE_API_KEY=$(grep '^INCREASE_API_KEY=' .env | cut -d= -f2- | tr -d "'\"")
+root@srv1309012:/www/wwwroot/corgi.wiki.gd# curl -s "https://sandbox.lithic.com/v1/event_subscriptions/ep_3N1BgCxGjcNdUN3O6PaPsQxhDlq/attempts" \
+  -H "Authorization: $LITHIC_API_KEY" | python3 -m json.tool | head -60
+{
+    "data": [
+        {
+            "created": "2026-12-05T20:04:16.180Z",
+            "event_subscription_token": "ep_3N1BgCxGjcNdUN3O6PaPsQxhDlq",
+            "event_token": "msg_3N4FlyBG0c3bC2ZoxOkouDLZki7",
+            "response": "{\"outcome\":\"ignored\"}",
+            "response_status_code": 200,
+            "status": "SUCCESS",
+            "token": "atmpt_3N4KmEcUFGyc1D7Wc1aAxG3HaT1",
+            "url": "https://corgi.wiki.gd/webhooks/lithic"
+        },
+        {
+            "created": "2026-12-05T20:01:22.356Z",
+            "event_subscription_token": "ep_3N1BgCxGjcNdUN3O6PaPsQxhDlq",
+            "event_token": "msg_3N4FYxZskqKBiY2ZmZqEzlMCGQJ",
+            "response": "{\"outcome\":\"ignored\"}",
+            "response_status_code": 200,
+            "status": "SUCCESS",
+            "token": "atmpt_3N4KQOFp4KjibnbnrREZKTC36I3",
+            "url": "https://corgi.wiki.gd/webhooks/lithic"
+        },
+        {
+            "created": "2026-12-05T19:44:06.248Z",
+            "event_subscription_token": "ep_3N1BgCxGjcNdUN3O6PaPsQxhDlq",
+            "event_token": "msg_3N4IKB7z3XhenkfSTz1Cwnasr0x",
+            "response": "{\"outcome\":\"applied\"}",
+            "response_status_code": 200,
+            "status": "SUCCESS",
+            "token": "atmpt_3N4IKBZvqIAZeHQelO9xlCMw9dP",
+            "url": "https://corgi.wiki.gd/webhooks/lithic"
+        },
+        {
+            "created": "2026-12-05T19:43:00.716Z",
+            "event_subscription_token": "ep_3N1BgCxGjcNdUN3O6PaPsQxhDlq",
+            "event_token": "msg_3N4IBwcIHpmoPu1ogrwthSZXp9T",
+            "response": "{\"outcome\":\"applied\"}",
+            "response_status_code": 200,
+            "status": "SUCCESS",
+            "token": "atmpt_3N4IBwtB9EmWURgbKI94LFZV9Y7",
+            "url": "https://corgi.wiki.gd/webhooks/lithic"
+        },
+        {
+            "created": "2026-12-05T19:40:34.252Z",
+            "event_subscription_token": "ep_3N1BgCxGjcNdUN3O6PaPsQxhDlq",
+            "event_token": "msg_3N4HtXYGnPclt6ih0e77guO0heZ",
+            "response": "{\"outcome\":\"applied\"}",
+            "response_status_code": 200,
+            "status": "SUCCESS",
+            "token": "atmpt_3N4HtXqFFxTMu6aYSft5oHjoEuN",
+            "url": "https://corgi.wiki.gd/webhooks/lithic"
+        },
+        {
+            "created": "2026-12-05T19:28:03.500Z",
+            "event_subscription_token": "ep_3N1BgCxGjcNdUN3O6PaPsQxhDlq",
+            "event_token": "msg_3N4FlyBG0c3bC2ZoxOkouDLZki7",
+            "response": "{\"outcome\":\"error\"}",
+            "response_status_code": 422,
+            "status": "FAILED",
+            "token": "atmpt_3N4GNCPEDs7wt4CB26W9ylWOZIt",
+root@srv1309012:/www/wwwroot/corgi.wiki.gd# 
